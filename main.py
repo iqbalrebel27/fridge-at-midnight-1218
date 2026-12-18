@@ -10,8 +10,8 @@ import os
 from pathlib import Path
 
 LINE = (
-    "I opened the fridge at midnight, and every condiment stood up "
-    "like I'd walked into my own intervention."
+    "I opened the fridge at midnight to find every condiment "
+    "already standing for my intervention."
 )
 
 
@@ -19,6 +19,9 @@ def check(line: str) -> None:
     # Gate: one sentence, at most 280 characters.
     assert len(line) <= 280, len(line)
     assert len(line) <= 120, "keep it short: economy is a judging criterion"
+    assert len(line) <= 100, "round-2 sharpening: payoff must land fast"
+    # Preparedness beat: they were waiting, not merely upright.
+    assert "every condiment already standing" in line
     assert line.endswith(".")
     assert line.count(".") == 1
     assert not any(mark in line for mark in ("!", "?", ";", ":"))
